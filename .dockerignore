@@ -1,0 +1,5 @@
+.git/
+outputs/
+__pycache__/
+*.py[cod]
+.venv/

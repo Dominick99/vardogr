@@ -1,0 +1,7 @@
+services:
+  sim:
+    build: .
+    volumes:
+      - ./src:/app/src
+      - ./outputs:/app/outputs
+    command: ["python", "-m", "src.run_sim"]
