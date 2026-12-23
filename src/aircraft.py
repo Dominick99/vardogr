@@ -22,6 +22,8 @@ class AircraftConfig:
     """Configurable parameters for Aircraft 1."""
 
     aircraft_model: str = "c172p"
+    origin_lat_deg: float = 40.0
+    origin_lon_deg: float = -105.0
     start_enu: tuple[float, float, float] = (0.0, 0.0, 400.0)
     target_enu: tuple[float, float, float] = (2000.0, 1500.0, 500.0)
     initial_heading_deg: float = 0.0
@@ -38,6 +40,8 @@ class AircraftState:
     """Snapshot of aircraft state in SI units (meters, m/s, degrees)."""
 
     time_s: float
+    lat_deg: float
+    lon_deg: float
     east_m: float
     north_m: float
     alt_m: float
@@ -61,7 +65,10 @@ class FixedWingAircraft:
 
     def __init__(self, config: AircraftConfig, frame: LocalENUFrame | None = None):
         self.config = config
-        self.frame = frame or LocalENUFrame()
+        self.frame = frame or LocalENUFrame(
+            origin_lat_deg=config.origin_lat_deg,
+            origin_lon_deg=config.origin_lon_deg,
+        )
 
         # Passing None uses the aircraft/engine data bundled with the jsbsim package.
         self.fdm = jsbsim.FGFDMExec(None)
@@ -119,6 +126,8 @@ class FixedWingAircraft:
 
         return AircraftState(
             time_s=float(self.fdm["simulation/sim-time-sec"]),
+            lat_deg=lat_deg,
+            lon_deg=lon_deg,
             east_m=east_m,
             north_m=north_m,
             alt_m=alt_m,
